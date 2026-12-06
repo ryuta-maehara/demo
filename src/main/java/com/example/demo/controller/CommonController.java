@@ -15,4 +15,14 @@ public class CommonController {
 	private String completeTask() {
 		return "task-complete";
 	}
+
+	/**
+	 * メモ登録完了画面表示リクエスト
+	 * 
+	 * @return "memo-complete"
+	 */
+	@GetMapping("/memo-complete")
+	private String completeMemo() {
+		return "memo-complete";
+	}
 }
