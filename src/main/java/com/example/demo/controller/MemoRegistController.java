@@ -7,7 +7,9 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.example.demo.entity.Memo;
 import com.example.demo.form.MemoRegistForm;
+import com.example.demo.service.MemoService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -15,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class MemoRegistController {
 
+    private final MemoService memoService;
 
     /**
      * メモ登録画面表示リクエスト
@@ -24,7 +27,6 @@ public class MemoRegistController {
      */
     @PostMapping("/memo-show-regist")
     public String showRegist(@ModelAttribute MemoRegistForm form) {
-
 
         // 登録画面へ遷移
         return "memo-regist";
@@ -47,7 +49,6 @@ public class MemoRegistController {
 
             return "memo-regist";
         }
-
 
         // 確認画面へ遷移
         return "memo-confirm-regist";
@@ -73,10 +74,13 @@ public class MemoRegistController {
             return "memo-regist";
         }
 
-        // ダミー処理
-        System.out.println("---- メモ登録処理を実行します。");
-        System.out.println(form);
+        // form -> entity変換
+        Memo memo = new Memo();
+        memo.setTaskId(form.getTaskId());
+        memo.setMemo(form.getMemo());
 
+        // メモ登録処理を呼び出す
+        memoService.regist(memo);
 
         // フラッシュスコープにメッセージを設定
         redirectAttributes.addFlashAttribute("message", "メモを登録しました。"); // 次のリクエストまで有効なメッセージを設定
