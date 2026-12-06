@@ -1,21 +1,21 @@
 package com.example.demo.controller;
 
 import org.springframework.stereotype.Controller;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.entity.Memo;
-import com.example.demo.form.MemoRegistForm;
 import com.example.demo.form.MemoRemoveForm;
+import com.example.demo.service.MemoService;
 
 import lombok.RequiredArgsConstructor;
 
 @Controller
 @RequiredArgsConstructor
 public class MemorRemoveController {
+
+    private final MemoService memoService;
 
     /**
      * メモ削除リクエスト
@@ -26,7 +26,7 @@ public class MemorRemoveController {
      * @return "memo-confirm-regist"
      */
     @PostMapping("/memo-remove")
-    public String regist(@ModelAttribute MemoRemoveForm form) {
+    public String remove(@ModelAttribute MemoRemoveForm form) {
         
         // 確認画面へ遷移
         return "memo-confirm-remove";
@@ -42,17 +42,11 @@ public class MemorRemoveController {
      * @return "redirect:/memo-complete"
      */
     @PostMapping("/memo-confirm-remove")
-    public String confirmRegist(@ModelAttribute MemoRemoveForm form,
+    public String confirmRemove(@ModelAttribute MemoRemoveForm form,
             RedirectAttributes redirectAttributes) {
 
-        // form -> entity変換
-        Memo memo = new Memo();
-        memo.setTaskId(form.getTaskId());
-        memo.setMemo(form.getMemo());
-
-        // dummy
-        System.out.println("---- メモを削除します。");
-        System.out.println(memo);
+        // メモ削除処理を実行
+        memoService.remove(form.getMemoId());
 
         // フラッシュスコープにメッセージを設定
         redirectAttributes.addFlashAttribute("message", "メモを削除しました。"); // 次のリクエストまで有効なメッセージを設定

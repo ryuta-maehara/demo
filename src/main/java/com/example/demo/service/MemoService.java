@@ -6,4 +6,7 @@ public interface MemoService {
 
     // メモ登録
     void regist(Memo memo);
+
+    // メモ削除
+    void remove(Integer memoId);
 }

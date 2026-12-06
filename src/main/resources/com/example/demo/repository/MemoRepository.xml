@@ -7,5 +7,10 @@
         INSERT INTO t_memo (task_id, memo) 
         VALUES (#{memo.taskId}, #{memo.memo})
     </insert>
+ 
+    <!-- メモ削除-->
+    <delete id="delete">
+        DELETE FROM t_memo WHERE memo_id = #{memoId}
+    </delete>
 
 </mapper>

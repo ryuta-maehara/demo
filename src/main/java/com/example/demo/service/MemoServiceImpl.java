@@ -21,4 +21,10 @@ public class MemoServiceImpl implements MemoService {
         memoRepository.insert(memo);
     }
 
+    @Override
+    @Transactional
+    public void remove(Integer memoId) {
+        // メモ削除の処理を実装する
+        memoRepository.delete(memoId);
+    }
 }
