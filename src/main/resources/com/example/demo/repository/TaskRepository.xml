@@ -78,4 +78,17 @@
         WHERE tt.task_id = #{taskId}
         ORDER BY tm.memo_id
     </select>
+
+    <!-- タスク更新 -->
+    <update id="update" parameterType="com.example.demo.entity.Task">
+        UPDATE
+            t_task
+        SET
+            task_name = #{task.taskName},
+            limit_date = #{task.limitDate},
+            status_code = #{task.statusCode},
+            remarks = #{task.remarks}
+        WHERE
+            task_id = #{task.taskId}
+    </update>
 </mapper>

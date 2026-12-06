@@ -22,4 +22,7 @@ public interface TaskRepository {
 
   // タスク詳細検索
   TaskDetail selectDetailByTaskId(@Param("taskId") Integer taskId);
+
+  // タスク更新
+  void update(@Param("task") Task task);
 }

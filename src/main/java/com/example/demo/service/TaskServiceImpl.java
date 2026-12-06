@@ -45,4 +45,11 @@ public class TaskServiceImpl implements TaskService {
   public TaskDetail findDetailByTaskId(Integer taskId) {
     return taskRepository.selectDetailByTaskId(taskId);
   }
+
+  /** {@inheritDoc} */
+  @Override
+  @Transactional // 更新系は必ず@Transactionalを付与する。
+  public void edit(Task task) {
+    taskRepository.update(task);
+  }
 }

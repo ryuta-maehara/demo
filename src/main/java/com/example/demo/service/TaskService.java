@@ -37,4 +37,11 @@ public interface TaskService {
    * @return Task
    */
   TaskDetail findDetailByTaskId(Integer taskId);
+
+  /**
+   * タスク更新
+   *
+   * @param task Task
+   */
+  void edit(Task task);
 }

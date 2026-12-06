@@ -96,6 +96,7 @@ public class TaskEditController {
             return "task-edit";
         }
 
+        // フォームの内容を Task エンティティに変換
         Task task = new Task.Builder()
                 .taskId(form.getTaskId())
                 .taskName(form.getTaskName())
@@ -104,9 +105,8 @@ public class TaskEditController {
                 .remarks(form.getRemarks())
                 .build();
 
-        // ここでとりあえずタスク内容を表示する。
-        System.out.println("更新処理スタート");
-        System.out.println(task);
+        // タスクを更新
+        taskService.edit(task);
 
         // フラッシュスコープにメッセージを設定
         redirectAttributes.addFlashAttribute("message", "タスクを更新しました。"); // 次のリクエストまで有効なメッセージを設定
