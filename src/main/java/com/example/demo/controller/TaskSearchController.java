@@ -1,28 +1,21 @@
 package com.example.demo.controller;
 
-import lombok.RequiredArgsConstructor;
-
-import java.sql.Date;
-import java.util.List;
-import java.util.ArrayList;
-
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import com.example.demo.entity.Task;
+import com.example.demo.entity.TaskDetail;
+import com.example.demo.form.TaskSearchDetailForm;
+import com.example.demo.form.TaskSearchListForm;
 import com.example.demo.service.StatusService;
 import com.example.demo.service.TaskService;
 
-import com.example.demo.entity.Task;
-import com.example.demo.entity.TaskDetail;
-import com.example.demo.entity.Status;
-import com.example.demo.entity.Memo;
-
-import com.example.demo.form.TaskSearchDetailForm;
-import com.example.demo.form.TaskSearchListForm;
+import lombok.RequiredArgsConstructor;
 
 @Controller
 @RequiredArgsConstructor
@@ -42,6 +35,7 @@ public class TaskSearchController {
   @PostMapping("/task-search-list")
   public String searchList(
       @Validated @ModelAttribute TaskSearchListForm form,
+      BindingResult result,
       Model model) {
 
     Task task = new Task();
