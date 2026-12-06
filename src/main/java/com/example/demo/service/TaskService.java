@@ -44,4 +44,11 @@ public interface TaskService {
    * @param task Task
    */
   void edit(Task task);
+
+  /**
+   * タスク削除
+   *
+   * @param taskId Integer
+   */
+  void remove(Integer taskId);
 }

@@ -91,4 +91,10 @@
         WHERE
             task_id = #{task.taskId}
     </update>
+
+    <!-- タスク削除 -->
+    <delete id="delete">
+        DELETE FROM t_task WHERE task_id = #{taskId}
+    </delete>
+
 </mapper>

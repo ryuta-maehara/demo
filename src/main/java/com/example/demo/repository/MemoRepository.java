@@ -11,6 +11,9 @@ public interface MemoRepository {
     // メモを登録する
     void insert(@Param("memo") Memo memo);
 
-    // メモを削除する
+    // 1件メモを削除する
     void delete(@Param("memoId") Integer memoId);
+
+    // タスクIDに紐づくメモをすべて削除する
+    void deleteByTaskId(@Param("taskId") Integer taskId);
 }

@@ -32,6 +32,8 @@
             <td th:text="*{remarks}"></td>
         </tr>
     </table>
+
+    <!-- タスク編集 -->
     <form th:action="@{/task-show-edit}" method="POST" th:object="${taskDetail}">
         <input type="hidden" th:field="*{taskId}">
         <input type="hidden" th:field="*{taskName}">
@@ -40,6 +42,15 @@
         <input type="hidden" th:field="*{remarks}">
         <button type="submit" class="tbtn">編集</button>
     </form>
+    
+    <!-- タスク削除-->
+    <form th:action="@{/task-remove}" method="POST" th:object="${taskDetail}">
+        <input type="hidden" th:field="*{taskId}">
+        <button type="submit" class="tbtn">削除</button>
+    </form>
+    <div th:if="${taskDetail.memoList.size() != 0}">
+        メモはすべて削除されます。<br>
+    </div>
     <br>
     <div th:if="${taskDetail.memoList.size() != 0}">
         <table class="memo-list">
@@ -62,6 +73,7 @@
             </tr>
         </table>
     </div>
+    
     <!-- メモ登録 -->
     <form th:action="@{/memo-show-regist}" method="POST" th:object="${taskDetail}">
         <input type="hidden" th:field="*{taskId}">

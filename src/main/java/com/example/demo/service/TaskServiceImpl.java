@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.example.demo.entity.Task;
 import com.example.demo.entity.TaskDetail;
 import com.example.demo.entity.TaskSummary;
+import com.example.demo.repository.MemoRepository;
 import com.example.demo.repository.TaskRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 public class TaskServiceImpl implements TaskService {
 
   private final TaskRepository taskRepository;
+  private final MemoRepository memoRepository;
 
   /** {@inheritDoc} */
   @Override
@@ -51,5 +53,20 @@ public class TaskServiceImpl implements TaskService {
   @Transactional // 更新系は必ず@Transactionalを付与する。
   public void edit(Task task) {
     taskRepository.update(task);
+  }
+
+  /** {@inheritDoc} */
+  @Override
+  @Transactional // 更新系は必ず@Transactionalを付与する。
+  public void remove(Integer taskId) {
+
+    // メモテーブルとタスクテーブルは1対多の関係
+    // タスクを削除する際には、まずタスクに紐づくメモをすべて削除する。
+
+    // タスクに紐づくメモをすべて削除する
+    memoRepository.deleteByTaskId(taskId);
+
+    // タスク削除処理を実行
+    taskRepository.delete(taskId);
   }
 }

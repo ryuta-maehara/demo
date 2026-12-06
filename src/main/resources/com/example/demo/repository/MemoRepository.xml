@@ -8,9 +8,13 @@
         VALUES (#{memo.taskId}, #{memo.memo})
     </insert>
  
-    <!-- メモ削除-->
+    <!-- 1件メモ削除-->
     <delete id="delete">
         DELETE FROM t_memo WHERE memo_id = #{memoId}
     </delete>
 
+    <!-- タスクIDに紐づくメモ削除-->
+    <delete id="deleteByTaskId">
+        DELETE FROM t_memo WHERE task_id = #{taskId}
+    </delete>
 </mapper>

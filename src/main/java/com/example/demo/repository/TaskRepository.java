@@ -25,4 +25,7 @@ public interface TaskRepository {
 
   // タスク更新
   void update(@Param("task") Task task);
+
+  // タスク削除
+  void delete(@Param("taskId") Integer taskId);
 }
